@@ -1073,6 +1073,10 @@
         btn.classList.add('done');
         setTimeout(()=>{ btn.textContent='📋 Copy'; btn.classList.remove('done'); }, 2200);
       };
+      if ((which === 'annTeams' || which === 'teams') && copyRich(teamsToHtml(text), text)) {
+        done(true);
+        return;
+      }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(()=>done(true)).catch(()=>fallback(text,done));
       } else { fallback(text,done); }
@@ -1086,6 +1090,46 @@
     }
 
     function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    const TEAMS_LINK_TEXT = {
+      Register: 'Click Here to Register',
+      Lobby:    'Visit League Lobby',
+      Results:  'View Full Results'
+    };
+
+    function teamsToHtml(text) {
+      const lines = String(text).replace(/\s+$/, '').split('\n');
+      const out = lines.map(function(line, i) {
+        const m = line.match(/^(.*?)([A-Za-z][A-Za-z ]*?):\s+(https?:\/\/\S+)\s*$/);
+        let html;
+        if (m) {
+          const label = TEAMS_LINK_TEXT[m[2].trim()] || m[2].trim();
+          html = esc(m[1]) + '<a href="' + esc(m[3]).replace(/"/g, '&quot;') + '">' + esc(label) + '</a>';
+        } else {
+          html = esc(line).replace(/https?:\/\/[^\s<]+/g, function(u) {
+            return '<a href="' + u.replace(/"/g, '&quot;') + '">' + u + '</a>';
+          });
+        }
+        html = html.replace(/ {2,}/g, function(s) { return ' ' + '&nbsp;'.repeat(s.length - 1); });
+        if (i === 0 && html) html = '<b>' + html + '</b>';
+        return html;
+      });
+      return '<div>' + out.join('<br>') + '</div>';
+    }
+
+    function copyRich(html, text) {
+      let ok = false;
+      const onCopy = function(e) {
+        e.clipboardData.setData('text/html', html);
+        e.clipboardData.setData('text/plain', text);
+        e.preventDefault();
+        ok = true;
+      };
+      document.addEventListener('copy', onCopy);
+      try { document.execCommand('copy'); } catch (e) { ok = false; }
+      document.removeEventListener('copy', onCopy);
+      return ok;
+    }
   </script>
   <!-- html2canvas: renders DOM elements to canvas for clipboard copy -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
