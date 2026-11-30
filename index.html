@@ -830,7 +830,7 @@
         document.getElementById('leagueBadge').textContent = d.leagueName;
         document.getElementById('tName').textContent       = d.name;
         document.getElementById('gameLink').href           = d.tournamentUrl;
-        document.getElementById('lobbyLink').textContent   = '🏠 ' + d.leagueName + ' Lobby';
+        document.getElementById('lobbyLink').textContent   = '🏠 ' + d.lobbyLabel;
         document.getElementById('lobbyLink').href          = d.lobbyUrl;
 
         d.type === 'announcement' ? showAnn(d) : showRes(d);
@@ -883,7 +883,7 @@
       // Links
       document.getElementById('annPresRegLink').href          = d.tournamentUrl;
       document.getElementById('annPresLobbyLink').href        = d.lobbyUrl;
-      document.getElementById('annPresLobbyLink').textContent = '🏠 ' + d.leagueName + ' Lobby';
+      document.getElementById('annPresLobbyLink').textContent = '🏠 ' + d.lobbyLabel;
 
       document.getElementById('annForumTxt').value = d.forumPost;
       document.getElementById('annTeamsTxt').value = d.teamsPost;
@@ -1032,7 +1032,7 @@
       // Presentation links
       document.getElementById('presGameLink').href        = d.tournamentUrl;
       document.getElementById('presLobbyLink').href       = d.lobbyUrl;
-      document.getElementById('presLobbyLink').textContent = '🏠 ' + d.leagueName + ' Lobby';
+      document.getElementById('presLobbyLink').textContent = '🏠 ' + d.lobbyLabel;
 
       document.getElementById('forumTxt').value = d.forumPost;
       document.getElementById('teamsTxt').value = d.teamsPost;
@@ -1104,9 +1104,10 @@
     function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
     const TEAMS_LINK_TEXT = {
-      Register: 'Click Here to Register',
-      Lobby:    'Visit League Lobby',
-      Results:  'View Full Results'
+      Register:     'Click Here to Register',
+      Lobby:        'Visit League Lobby',
+      'Main Lobby': 'Visit Main Lobby',
+      Results:      'View Full Results'
     };
 
     function teamsToHtml(text) {
