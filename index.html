@@ -245,11 +245,13 @@
     .post-title.teams     { color:var(--green-lt); }
     .post-title.ann-forum { color:var(--orange-lt); }
     .post-title.ann-teams { color:#f8c471; }
+    .post-title.dm        { color:#6dcfff; }
     .btn-copy { display:inline-flex; align-items:center; gap:5px; padding:7px 14px; border-radius:6px; font-size:.78rem; font-weight:600; cursor:pointer; border:1px solid; background:transparent; transition:background .15s; letter-spacing:1px; white-space:nowrap; }
     .btn-copy.forum     { color:var(--blue-lt);   border-color:var(--blue-lt); }
     .btn-copy.teams     { color:var(--green-lt);  border-color:var(--green-lt); }
     .btn-copy.ann-forum { color:var(--orange-lt); border-color:var(--orange-lt); }
     .btn-copy.ann-teams { color:#f8c471;           border-color:#f8c471; }
+    .btn-copy.dm        { color:#6dcfff;           border-color:#6dcfff; }
     .btn-copy:hover { background:rgba(255,255,255,.07); }
     .btn-copy.done  { background:var(--green); border-color:var(--green); color:#fff; }
     .post-body { flex:1; }
@@ -574,6 +576,18 @@
           <div class="post-body"><textarea id="annTeamsTxt" readonly spellcheck="false"></textarea></div>
         </div>
       </div>
+
+      <!-- DM HTML panel — full width below the 2-column grid -->
+      <div class="post-panel" style="margin-top:18px;">
+        <div class="post-head">
+          <div class="post-title-wrap">
+            <div class="post-title dm">💬 Direct Message HTML</div>
+            <div class="post-desc">Paste into Replay DM — replace IMAGE_URL_HERE (×2) with your hosted image link</div>
+          </div>
+          <button class="btn-copy dm" id="copyADM" onclick="doCopy('annDm')">📋 Copy</button>
+        </div>
+        <div class="post-body"><textarea id="annDmTxt" readonly spellcheck="false" style="min-height:480px;"></textarea></div>
+      </div>
     </div>
 
     <!-- RESULTS MODE -->
@@ -636,6 +650,18 @@
           <div class="post-body"><textarea id="teamsTxt" readonly spellcheck="false"></textarea></div>
         </div>
       </div>
+
+      <!-- DM HTML panel — full width below the 2-column grid -->
+      <div class="post-panel" style="margin-top:18px;">
+        <div class="post-head">
+          <div class="post-title-wrap">
+            <div class="post-title dm">💬 Direct Message HTML</div>
+            <div class="post-desc">Paste into Replay DM — replace IMAGE_URL_HERE (×2) with your hosted image link</div>
+          </div>
+          <button class="btn-copy dm" id="copyDM" onclick="doCopy('dm')">📋 Copy</button>
+        </div>
+        <div class="post-body"><textarea id="dmTxt" readonly spellcheck="false" style="min-height:480px;"></textarea></div>
+      </div>
     </div>
 
   </div><!-- /results -->
@@ -663,8 +689,8 @@
 
     const MEDAL     = ['🥇','🥈','🥉','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣'];
     const POS_CLASS = ['p1','p2','p3'];
-    const TA = { annForum:'annForumTxt', annTeams:'annTeamsTxt', forum:'forumTxt', teams:'teamsTxt' };
-    const BT = { annForum:'copyAF', annTeams:'copyAT', forum:'copyF', teams:'copyT' };
+    const TA = { annForum:'annForumTxt', annTeams:'annTeamsTxt', annDm:'annDmTxt', forum:'forumTxt', teams:'teamsTxt', dm:'dmTxt' };
+    const BT = { annForum:'copyAF', annTeams:'copyAT', annDm:'copyADM', forum:'copyF', teams:'copyT', dm:'copyDM' };
 
     // ── State labels / dot classes ─────────────────────────
     const UPCOMING = ['announced','registering','late_registration'];
@@ -887,6 +913,7 @@
 
       document.getElementById('annForumTxt').value = d.forumPost;
       document.getElementById('annTeamsTxt').value = d.teamsPost;
+      document.getElementById('annDmTxt').value    = d.dmPost || '';
       document.getElementById('annSection').style.display = 'block';
       document.getElementById('resSection').style.display = 'none';
     }
@@ -1036,6 +1063,7 @@
 
       document.getElementById('forumTxt').value = d.forumPost;
       document.getElementById('teamsTxt').value = d.teamsPost;
+      document.getElementById('dmTxt').value    = d.dmPost || '';
       document.getElementById('resSection').style.display = 'block';
       document.getElementById('annSection').style.display = 'none';
     }
