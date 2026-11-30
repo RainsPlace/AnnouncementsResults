@@ -702,6 +702,8 @@
 
     // ── State ──────────────────────────────────────────────
     let tourneyMap = {}; // id → tournament object from getTournamentList
+    // Stores the original DM HTML (with IMAGE_URL_HERE) so Insert always works from the template
+    const dmOriginals = { annDmTxt: '', dmTxt: '' };
 
     const MEDAL     = ['🥇','🥈','🥉','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣'];
     const POS_CLASS = ['p1','p2','p3'];
@@ -929,7 +931,9 @@
 
       document.getElementById('annForumTxt').value = d.forumPost;
       document.getElementById('annTeamsTxt').value = d.teamsPost;
-      document.getElementById('annDmTxt').value    = d.dmPost || '';
+      dmOriginals['annDmTxt'] = d.dmPost || '';
+      document.getElementById('annDmTxt').value    = dmOriginals['annDmTxt'];
+      document.getElementById('annImgUrl').value   = '';
       document.getElementById('annSection').style.display = 'block';
       document.getElementById('resSection').style.display = 'none';
     }
@@ -1079,7 +1083,9 @@
 
       document.getElementById('forumTxt').value = d.forumPost;
       document.getElementById('teamsTxt').value = d.teamsPost;
-      document.getElementById('dmTxt').value    = d.dmPost || '';
+      dmOriginals['dmTxt'] = d.dmPost || '';
+      document.getElementById('dmTxt').value    = dmOriginals['dmTxt'];
+      document.getElementById('resImgUrl').value = '';
       document.getElementById('resSection').style.display = 'block';
       document.getElementById('annSection').style.display = 'none';
     }
@@ -1177,8 +1183,8 @@
     function insertDmImage(txtId, inputId, btn) {
       const url = document.getElementById(inputId).value.trim();
       if (!url) return;
-      const ta = document.getElementById(txtId);
-      ta.value = ta.value.replace(/IMAGE_URL_HERE/g, url);
+      // Always replace from the stored original so re-inserting a different URL works
+      document.getElementById(txtId).value = (dmOriginals[txtId] || '').replace(/IMAGE_URL_HERE/g, url);
       const orig = btn.textContent;
       btn.textContent = '✅ Inserted!';
       setTimeout(function() { btn.textContent = orig; }, 1800);
