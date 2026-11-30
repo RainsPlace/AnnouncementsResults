@@ -582,9 +582,17 @@
         <div class="post-head">
           <div class="post-title-wrap">
             <div class="post-title dm">💬 Direct Message HTML</div>
-            <div class="post-desc">Paste into Replay DM — replace IMAGE_URL_HERE (×2) with your hosted image link</div>
+            <div class="post-desc">Paste into Replay DM — add your image URL below then click Insert</div>
           </div>
           <button class="btn-copy dm" id="copyADM" onclick="doCopy('annDm')">📋 Copy</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--border);background:var(--sur2);">
+          <input type="text" id="annImgUrl" placeholder="Paste hosted image URL here…"
+                 style="flex:1;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'Inter',sans-serif;font-size:.88rem;padding:8px 12px;outline:none;transition:border-color .2s;"
+                 onfocus="this.style.borderColor='#6dcfff'" onblur="this.style.borderColor=''">
+          <button onclick="insertDmImage('annDmTxt','annImgUrl',this)"
+                  style="background:#1a4a6b;border:1px solid #6dcfff;border-radius:6px;color:#6dcfff;font-family:'Rajdhani',sans-serif;font-size:.9rem;font-weight:700;padding:8px 16px;cursor:pointer;white-space:nowrap;letter-spacing:1px;transition:background .15s;"
+                  onmouseover="this.style.background='#1f5a82'" onmouseout="this.style.background='#1a4a6b'">Insert Image</button>
         </div>
         <div class="post-body"><textarea id="annDmTxt" readonly spellcheck="false" style="min-height:480px;"></textarea></div>
       </div>
@@ -656,9 +664,17 @@
         <div class="post-head">
           <div class="post-title-wrap">
             <div class="post-title dm">💬 Direct Message HTML</div>
-            <div class="post-desc">Paste into Replay DM — replace IMAGE_URL_HERE (×2) with your hosted image link</div>
+            <div class="post-desc">Paste into Replay DM — add your image URL below then click Insert</div>
           </div>
           <button class="btn-copy dm" id="copyDM" onclick="doCopy('dm')">📋 Copy</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--border);background:var(--sur2);">
+          <input type="text" id="resImgUrl" placeholder="Paste hosted image URL here…"
+                 style="flex:1;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'Inter',sans-serif;font-size:.88rem;padding:8px 12px;outline:none;transition:border-color .2s;"
+                 onfocus="this.style.borderColor='#6dcfff'" onblur="this.style.borderColor=''">
+          <button onclick="insertDmImage('dmTxt','resImgUrl',this)"
+                  style="background:#1a4a6b;border:1px solid #6dcfff;border-radius:6px;color:#6dcfff;font-family:'Rajdhani',sans-serif;font-size:.9rem;font-weight:700;padding:8px 16px;cursor:pointer;white-space:nowrap;letter-spacing:1px;transition:background .15s;"
+                  onmouseover="this.style.background='#1f5a82'" onmouseout="this.style.background='#1a4a6b'">Insert Image</button>
         </div>
         <div class="post-body"><textarea id="dmTxt" readonly spellcheck="false" style="min-height:480px;"></textarea></div>
       </div>
@@ -1156,6 +1172,16 @@
         return html;
       });
       return '<div>' + out.join('<br>') + '</div>';
+    }
+
+    function insertDmImage(txtId, inputId, btn) {
+      const url = document.getElementById(inputId).value.trim();
+      if (!url) return;
+      const ta = document.getElementById(txtId);
+      ta.value = ta.value.replace(/IMAGE_URL_HERE/g, url);
+      const orig = btn.textContent;
+      btn.textContent = '✅ Inserted!';
+      setTimeout(function() { btn.textContent = orig; }, 1800);
     }
 
     function copyRich(html, text) {
