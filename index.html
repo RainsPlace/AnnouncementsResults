@@ -610,6 +610,29 @@
         </div>
         <div class="post-body"><textarea id="annDmTxt" readonly spellcheck="false" style="min-height:480px;"></textarea></div>
       </div>
+
+      <!-- DM Markdown panel — full width below the HTML DM panel -->
+      <div class="post-panel" style="margin-top:18px;">
+        <div class="post-head">
+          <div class="post-title-wrap">
+            <div class="post-title dm">📝 Direct Message Markdown</div>
+            <div class="post-desc">Paste into Replay DM — renders with markdown formatting</div>
+          </div>
+          <button class="btn-copy dm" id="copyAMD" onclick="doCopy('annMd')">📋 Copy</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--border);background:var(--sur2);">
+          <input type="text" id="annMdImgUrl" placeholder="Paste hosted image URL here…"
+                 style="flex:1;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'Inter',sans-serif;font-size:.88rem;padding:8px 12px;outline:none;transition:border-color .2s;"
+                 onfocus="this.style.borderColor='#6dcfff'" onblur="this.style.borderColor=''">
+          <button onclick="insertDmImage('annMdTxt','annMdImgUrl',this)"
+                  style="background:#1a4a6b;border:1px solid #6dcfff;border-radius:6px;color:#6dcfff;font-family:'Rajdhani',sans-serif;font-size:.9rem;font-weight:700;padding:8px 16px;cursor:pointer;white-space:nowrap;letter-spacing:1px;transition:background .15s;"
+                  onmouseover="this.style.background='#1f5a82'" onmouseout="this.style.background='#1a4a6b'">Insert Image</button>
+          <button onclick="openImgLibrary('annMdTxt','annMdImgUrl')"
+                  style="background:#1a4a6b;border:1px solid #6dcfff;border-radius:6px;color:#6dcfff;font-family:'Rajdhani',sans-serif;font-size:.9rem;font-weight:700;padding:8px 16px;cursor:pointer;white-space:nowrap;letter-spacing:1px;transition:background .15s;"
+                  onmouseover="this.style.background='#1f5a82'" onmouseout="this.style.background='#1a4a6b'">🖼 Browse</button>
+        </div>
+        <div class="post-body"><textarea id="annMdTxt" readonly spellcheck="false" style="min-height:480px;"></textarea></div>
+      </div>
     </div>
 
     <!-- RESULTS MODE -->
@@ -695,6 +718,29 @@
         </div>
         <div class="post-body"><textarea id="dmTxt" readonly spellcheck="false" style="min-height:480px;"></textarea></div>
       </div>
+
+      <!-- DM Markdown panel — full width below the HTML DM panel -->
+      <div class="post-panel" style="margin-top:18px;">
+        <div class="post-head">
+          <div class="post-title-wrap">
+            <div class="post-title dm">📝 Direct Message Markdown</div>
+            <div class="post-desc">Paste into Replay DM — renders with markdown formatting</div>
+          </div>
+          <button class="btn-copy dm" id="copyRMD" onclick="doCopy('md')">📋 Copy</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--border);background:var(--sur2);">
+          <input type="text" id="resMdImgUrl" placeholder="Paste hosted image URL here…"
+                 style="flex:1;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'Inter',sans-serif;font-size:.88rem;padding:8px 12px;outline:none;transition:border-color .2s;"
+                 onfocus="this.style.borderColor='#6dcfff'" onblur="this.style.borderColor=''">
+          <button onclick="insertDmImage('resMdTxt','resMdImgUrl',this)"
+                  style="background:#1a4a6b;border:1px solid #6dcfff;border-radius:6px;color:#6dcfff;font-family:'Rajdhani',sans-serif;font-size:.9rem;font-weight:700;padding:8px 16px;cursor:pointer;white-space:nowrap;letter-spacing:1px;transition:background .15s;"
+                  onmouseover="this.style.background='#1f5a82'" onmouseout="this.style.background='#1a4a6b'">Insert Image</button>
+          <button onclick="openImgLibrary('resMdTxt','resMdImgUrl')"
+                  style="background:#1a4a6b;border:1px solid #6dcfff;border-radius:6px;color:#6dcfff;font-family:'Rajdhani',sans-serif;font-size:.9rem;font-weight:700;padding:8px 16px;cursor:pointer;white-space:nowrap;letter-spacing:1px;transition:background .15s;"
+                  onmouseover="this.style.background='#1f5a82'" onmouseout="this.style.background='#1a4a6b'">🖼 Browse</button>
+        </div>
+        <div class="post-body"><textarea id="resMdTxt" readonly spellcheck="false" style="min-height:480px;"></textarea></div>
+      </div>
     </div>
 
   </div><!-- /results -->
@@ -736,8 +782,8 @@
 
     // ── State ──────────────────────────────────────────────
     let tourneyMap = {}; // id → tournament object from getTournamentList
-    // Stores the original DM HTML (with IMAGE_URL_HERE) so Insert always works from the template
-    const dmOriginals = { annDmTxt: '', dmTxt: '' };
+    // Stores the original DM content (with IMAGE_URL_HERE) so Insert always works from the template
+    const dmOriginals = { annDmTxt: '', dmTxt: '', annMdTxt: '', resMdTxt: '' };
 
     // ── Image library ──────────────────────────────────────
     const IMG_REPO   = 'RainsPlace/ImageSpace';
@@ -798,8 +844,8 @@
 
     const MEDAL     = ['🥇','🥈','🥉','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣'];
     const POS_CLASS = ['p1','p2','p3'];
-    const TA = { annForum:'annForumTxt', annTeams:'annTeamsTxt', annDm:'annDmTxt', forum:'forumTxt', teams:'teamsTxt', dm:'dmTxt' };
-    const BT = { annForum:'copyAF', annTeams:'copyAT', annDm:'copyADM', forum:'copyF', teams:'copyT', dm:'copyDM' };
+    const TA = { annForum:'annForumTxt', annTeams:'annTeamsTxt', annDm:'annDmTxt', annMd:'annMdTxt', forum:'forumTxt', teams:'teamsTxt', dm:'dmTxt', md:'resMdTxt' };
+    const BT = { annForum:'copyAF', annTeams:'copyAT', annDm:'copyADM', annMd:'copyAMD', forum:'copyF', teams:'copyT', dm:'copyDM', md:'copyRMD' };
 
     // ── State labels / dot classes ─────────────────────────
     const UPCOMING = ['announced','registering','late_registration'];
@@ -1023,8 +1069,11 @@
       document.getElementById('annForumTxt').value = d.forumPost;
       document.getElementById('annTeamsTxt').value = d.teamsPost;
       dmOriginals['annDmTxt'] = d.dmPost || '';
-      document.getElementById('annDmTxt').value    = dmOriginals['annDmTxt'];
-      document.getElementById('annImgUrl').value   = '';
+      document.getElementById('annDmTxt').value      = dmOriginals['annDmTxt'];
+      document.getElementById('annImgUrl').value     = '';
+      dmOriginals['annMdTxt'] = d.mdPost || '';
+      document.getElementById('annMdTxt').value      = dmOriginals['annMdTxt'];
+      document.getElementById('annMdImgUrl').value   = '';
       document.getElementById('annSection').style.display = 'block';
       document.getElementById('resSection').style.display = 'none';
     }
@@ -1175,8 +1224,11 @@
       document.getElementById('forumTxt').value = d.forumPost;
       document.getElementById('teamsTxt').value = d.teamsPost;
       dmOriginals['dmTxt'] = d.dmPost || '';
-      document.getElementById('dmTxt').value    = dmOriginals['dmTxt'];
-      document.getElementById('resImgUrl').value = '';
+      document.getElementById('dmTxt').value       = dmOriginals['dmTxt'];
+      document.getElementById('resImgUrl').value   = '';
+      dmOriginals['resMdTxt'] = d.mdPost || '';
+      document.getElementById('resMdTxt').value    = dmOriginals['resMdTxt'];
+      document.getElementById('resMdImgUrl').value = '';
       document.getElementById('resSection').style.display = 'block';
       document.getElementById('annSection').style.display = 'none';
     }
