@@ -416,6 +416,14 @@
     .ann-pres-det-val.time { color:var(--orange-lt); font-size:1.1rem; }
     .ann-pres-det-val.gold { color:var(--gold-lt); }
 
+    /* ── IMAGE LIBRARY MODAL ───────────────────────────── */
+    .img-lib-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:12px; padding:16px; max-height:68vh; overflow-y:auto; }
+    .img-lib-item { background:var(--sur2); border:1px solid var(--border); border-radius:8px; overflow:hidden; cursor:pointer; transition:border-color .15s,transform .12s; }
+    .img-lib-item:hover { border-color:#6dcfff; transform:translateY(-2px); }
+    .img-lib-item img { width:100%; height:130px; object-fit:cover; display:block; }
+    .img-lib-name { font-size:.65rem; color:var(--dim); padding:5px 7px; word-break:break-all; line-height:1.3; }
+    .img-lib-loading { color:var(--dim); text-align:center; padding:48px 20px; font-size:.9rem; }
+
     @media print {
       body > *:not(.results) { display:none !important; }
       .results > *:not(.pres-actions):not(.pres-card):not(#presCard) { display:none !important; }
@@ -593,6 +601,9 @@
           <button onclick="insertDmImage('annDmTxt','annImgUrl',this)"
                   style="background:#1a4a6b;border:1px solid #6dcfff;border-radius:6px;color:#6dcfff;font-family:'Rajdhani',sans-serif;font-size:.9rem;font-weight:700;padding:8px 16px;cursor:pointer;white-space:nowrap;letter-spacing:1px;transition:background .15s;"
                   onmouseover="this.style.background='#1f5a82'" onmouseout="this.style.background='#1a4a6b'">Insert Image</button>
+          <button onclick="openImgLibrary('annDmTxt','annImgUrl')"
+                  style="background:#1a4a6b;border:1px solid #6dcfff;border-radius:6px;color:#6dcfff;font-family:'Rajdhani',sans-serif;font-size:.9rem;font-weight:700;padding:8px 16px;cursor:pointer;white-space:nowrap;letter-spacing:1px;transition:background .15s;"
+                  onmouseover="this.style.background='#1f5a82'" onmouseout="this.style.background='#1a4a6b'">🖼 Browse</button>
         </div>
         <div class="post-body"><textarea id="annDmTxt" readonly spellcheck="false" style="min-height:480px;"></textarea></div>
       </div>
@@ -675,6 +686,9 @@
           <button onclick="insertDmImage('dmTxt','resImgUrl',this)"
                   style="background:#1a4a6b;border:1px solid #6dcfff;border-radius:6px;color:#6dcfff;font-family:'Rajdhani',sans-serif;font-size:.9rem;font-weight:700;padding:8px 16px;cursor:pointer;white-space:nowrap;letter-spacing:1px;transition:background .15s;"
                   onmouseover="this.style.background='#1f5a82'" onmouseout="this.style.background='#1a4a6b'">Insert Image</button>
+          <button onclick="openImgLibrary('dmTxt','resImgUrl')"
+                  style="background:#1a4a6b;border:1px solid #6dcfff;border-radius:6px;color:#6dcfff;font-family:'Rajdhani',sans-serif;font-size:.9rem;font-weight:700;padding:8px 16px;cursor:pointer;white-space:nowrap;letter-spacing:1px;transition:background .15s;"
+                  onmouseover="this.style.background='#1f5a82'" onmouseout="this.style.background='#1a4a6b'">🖼 Browse</button>
         </div>
         <div class="post-body"><textarea id="dmTxt" readonly spellcheck="false" style="min-height:480px;"></textarea></div>
       </div>
@@ -696,6 +710,23 @@
     </div>
   </div>
 
+  <!-- ── Image Library Modal ────────────────────────────────── -->
+  <div id="imgLibModal" onclick="if(event.target===this)closeImgLib()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:10000;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto;">
+    <div style="background:#0d1e2e;border:1px solid var(--border);border-radius:14px;width:100%;max-width:920px;margin:auto;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.8);">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--border);background:#06101a;">
+        <div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:1.05rem;font-weight:700;color:#6dcfff;letter-spacing:2px;text-transform:uppercase;">🖼 Image Library</div>
+          <div style="font-size:.7rem;color:var(--dim);margin-top:2px;letter-spacing:1px;">github.com/RainsPlace/ImageSpace · click an image to select &amp; insert</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button onclick="refreshImgLib()" style="background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--dim);font-size:.75rem;padding:6px 12px;cursor:pointer;transition:color .15s,border-color .15s;" onmouseover="this.style.color='#6dcfff';this.style.borderColor='#6dcfff'" onmouseout="this.style.color='';this.style.borderColor=''">🔄 Refresh</button>
+          <button onclick="closeImgLib()" style="background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--dim);font-size:.75rem;padding:6px 12px;cursor:pointer;transition:color .15s,border-color .15s;" onmouseover="this.style.color='#e74c3c';this.style.borderColor='#e74c3c'" onmouseout="this.style.color='';this.style.borderColor=''">✕ Close</button>
+        </div>
+      </div>
+      <div id="imgLibGrid" class="img-lib-grid"></div>
+    </div>
+  </div>
+
   <script>
     // ── GAS API endpoint ───────────────────────────────────
     const GAS_API = 'https://script.google.com/macros/s/AKfycbwKSJQ4RBrODR2WaBD6aui6hRdrO3qfgcTxa0kKhKNX4hGSDjB5XFTJlEPsBdOTcuaF/exec';
@@ -704,6 +735,57 @@
     let tourneyMap = {}; // id → tournament object from getTournamentList
     // Stores the original DM HTML (with IMAGE_URL_HERE) so Insert always works from the template
     const dmOriginals = { annDmTxt: '', dmTxt: '' };
+
+    // ── Image library ──────────────────────────────────────
+    const IMG_REPO   = 'RainsPlace/ImageSpace';
+    const IMG_BRANCH = 'main';
+    let imgLibCache  = null;
+    let imgLibTarget = { txtId: null, inputId: null };
+
+    function openImgLibrary(txtId, inputId) {
+      imgLibTarget = { txtId, inputId };
+      document.getElementById('imgLibModal').style.display = 'flex';
+      if (imgLibCache) { renderImgGrid(imgLibCache); } else { fetchImgLib(); }
+    }
+
+    function fetchImgLib() {
+      document.getElementById('imgLibGrid').innerHTML = '<div class="img-lib-loading"><div class="spin" style="margin:0 auto 12px;"></div>Loading images from GitHub…</div>';
+      fetch(`https://api.github.com/repos/${IMG_REPO}/contents/?ref=${IMG_BRANCH}`)
+        .then(function(r) {
+          if (!r.ok) throw new Error('GitHub API returned ' + r.status);
+          return r.json();
+        })
+        .then(function(files) {
+          const imgs = files.filter(function(f) { return /\.(jpe?g|png|gif|webp)$/i.test(f.name); });
+          imgLibCache = imgs;
+          renderImgGrid(imgs);
+        })
+        .catch(function(err) {
+          document.getElementById('imgLibGrid').innerHTML = '<div class="img-lib-loading" style="color:#e74c3c;">Failed to load images: ' + err.message + '</div>';
+        });
+    }
+
+    function renderImgGrid(imgs) {
+      if (!imgs.length) {
+        document.getElementById('imgLibGrid').innerHTML = '<div class="img-lib-loading">No images found in repository.</div>';
+        return;
+      }
+      document.getElementById('imgLibGrid').innerHTML = imgs.map(function(img) {
+        const safeUrl  = img.download_url.replace(/"/g, '&quot;');
+        const safeName = img.name.replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        return `<div class="img-lib-item" onclick="selectLibImg(${JSON.stringify(img.download_url)})"><img src="${safeUrl}" alt="${safeName}" loading="lazy"><div class="img-lib-name">${safeName}</div></div>`;
+      }).join('');
+    }
+
+    function selectLibImg(url) {
+      const { txtId, inputId } = imgLibTarget;
+      if (inputId) document.getElementById(inputId).value = url;
+      if (txtId)   document.getElementById(txtId).value = (dmOriginals[txtId] || '').replace(/IMAGE_URL_HERE/g, url);
+      closeImgLib();
+    }
+
+    function closeImgLib() { document.getElementById('imgLibModal').style.display = 'none'; }
+    function refreshImgLib() { imgLibCache = null; fetchImgLib(); }
 
     const MEDAL     = ['🥇','🥈','🥉','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣'];
     const POS_CLASS = ['p1','p2','p3'];
