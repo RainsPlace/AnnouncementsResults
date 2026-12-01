@@ -618,7 +618,10 @@
             <div class="post-title dm">📝 Direct Message Markdown</div>
             <div class="post-desc">Paste into Replay DM — renders with markdown formatting</div>
           </div>
-          <button class="btn-copy dm" id="copyAMD" onclick="doCopy('annMd')">📋 Copy</button>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-copy dm" id="copyAMD" onclick="doCopy('annMd')">📋 Copy</button>
+            <button class="btn-copy dm" onclick="copyAsCustomMsg('annMdTxt',this)">📤 Copy for Bot</button>
+          </div>
         </div>
         <div style="display:flex;gap:8px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--border);background:var(--sur2);">
           <input type="text" id="annMdImgUrl" placeholder="Paste hosted image URL here…"
@@ -726,7 +729,10 @@
             <div class="post-title dm">📝 Direct Message Markdown</div>
             <div class="post-desc">Paste into Replay DM — renders with markdown formatting</div>
           </div>
-          <button class="btn-copy dm" id="copyRMD" onclick="doCopy('md')">📋 Copy</button>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-copy dm" id="copyRMD" onclick="doCopy('md')">📋 Copy</button>
+            <button class="btn-copy dm" onclick="copyAsCustomMsg('resMdTxt',this)">📤 Copy for Bot</button>
+          </div>
         </div>
         <div style="display:flex;gap:8px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--border);background:var(--sur2);">
           <input type="text" id="resMdImgUrl" placeholder="Paste hosted image URL here…"
@@ -782,6 +788,7 @@
 
     // ── State ──────────────────────────────────────────────
     let tourneyMap = {}; // id → tournament object from getTournamentList
+    let currentTourneyName = ''; // used to build customMessage.js subject
     // Stores the original DM content (with IMAGE_URL_HERE) so Insert always works from the template
     const dmOriginals = { annDmTxt: '', dmTxt: '', annMdTxt: '', resMdTxt: '' };
 
@@ -1025,6 +1032,7 @@
     }
 
     function showAnn(d) {
+      currentTourneyName = d.name || '';
       setBadge('📢  Upcoming Tournament — ' + d.state, 'announce');
       document.getElementById('tCard').style.display = 'none';
       document.getElementById('tMeta').innerHTML =
@@ -1153,6 +1161,7 @@
     }
 
     function showRes(d) {
+      currentTourneyName = d.name || '';
       setBadge('✅  Tournament Complete — Final Results', 'results');
       document.getElementById('tCard').style.display = '';
       document.getElementById('tMeta').innerHTML =
@@ -1321,6 +1330,30 @@
         return html;
       });
       return '<div>' + out.join('<br>') + '</div>';
+    }
+
+    // Builds and copies a complete customMessage.js file from the markdown textarea.
+    // Escapes backticks and ${ so the body is safe inside a template literal.
+    function copyAsCustomMsg(mdTxtId, btn) {
+      const body = document.getElementById(mdTxtId).value;
+      if (!body) return;
+      const subject = currentTourneyName || 'Tournament Message';
+      const escapedBody = body.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${');
+      const fileContent =
+        '// customMessage.js\n' +
+        'const customSubject = ' + JSON.stringify(subject) + ';\n' +
+        'const customBody = `' + escapedBody + '`;\n' +
+        'export { customSubject, customBody };';
+      const orig = btn.textContent;
+      const done = function(ok) {
+        btn.textContent = ok ? '✅ Copied!' : '❌ Failed';
+        setTimeout(function() { btn.textContent = orig; }, 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fileContent).then(function() { done(true); }).catch(function() { fallback(fileContent, done); });
+      } else {
+        fallback(fileContent, done);
+      }
     }
 
     function insertDmImage(txtId, inputId, btn) {
