@@ -864,14 +864,14 @@
     const UPCOMING = ['announced','registering','late_registration'];
     function stateClass(state) {
       if (UPCOMING.includes(state)) return 'upcoming';
-      if (state === 'finished')     return 'finished';
+      if (state === 'finished' || state === 'archived') return 'finished';
       return 'other';
     }
     function stateLabel(state) {
       if (state === 'announced')          return '📢 Announced';
       if (state === 'registering')        return '📝 Registering';
       if (state === 'late_registration')  return '⏱ Late Reg';
-      if (state === 'finished')           return '✅ Finished';
+      if (state === 'finished' || state === 'archived') return '✅ Finished';
       return '🔴 ' + state;
     }
 
