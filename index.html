@@ -639,6 +639,29 @@
         </div>
         <div class="post-body"><textarea id="annMdTxt" readonly spellcheck="false" style="min-height:480px;"></textarea></div>
       </div>
+
+      <!-- Teams Presentation Copy — Announcement (mdPost markdown → rich HTML via ClipboardItem) -->
+      <div class="post-panel" style="margin-top:18px;">
+        <div class="post-head">
+          <div class="post-title-wrap">
+            <div class="post-title teams">🖥 Teams Presentation Copy</div>
+            <div class="post-desc">Markdown → rendered HTML — links paste as clickable text in Teams</div>
+          </div>
+          <button class="btn-copy teams" id="copyAMT" onclick="copyMdAsTeams('annMdTeamsTxt',this)">📋 Copy for Teams</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--border);background:var(--sur2);">
+          <input type="text" id="annMdTeamsImgUrl" placeholder="Paste hosted image URL here…"
+                 style="flex:1;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'Inter',sans-serif;font-size:.88rem;padding:8px 12px;outline:none;transition:border-color .2s;"
+                 onfocus="this.style.borderColor='#2ecc71'" onblur="this.style.borderColor=''">
+          <button onclick="insertDmImage('annMdTeamsTxt','annMdTeamsImgUrl',this)"
+                  style="background:#0a3020;border:1px solid #2ecc71;border-radius:6px;color:#2ecc71;font-family:'Rajdhani',sans-serif;font-size:.9rem;font-weight:700;padding:8px 16px;cursor:pointer;white-space:nowrap;letter-spacing:1px;transition:background .15s;"
+                  onmouseover="this.style.background='#0f3f28'" onmouseout="this.style.background='#0a3020'">Insert Image</button>
+          <button onclick="openImgLibrary('annMdTeamsTxt','annMdTeamsImgUrl')"
+                  style="background:#0a3020;border:1px solid #2ecc71;border-radius:6px;color:#2ecc71;font-family:'Rajdhani',sans-serif;font-size:.9rem;font-weight:700;padding:8px 16px;cursor:pointer;white-space:nowrap;letter-spacing:1px;transition:background .15s;"
+                  onmouseover="this.style.background='#0f3f28'" onmouseout="this.style.background='#0a3020'">🖼 Browse</button>
+        </div>
+        <div class="post-body"><textarea id="annMdTeamsTxt" readonly spellcheck="false" style="min-height:480px;"></textarea></div>
+      </div>
     </div>
 
     <!-- RESULTS MODE -->
@@ -752,6 +775,29 @@
                   onmouseover="this.style.background='#1f5a82'" onmouseout="this.style.background='#1a4a6b'">🖼 Browse</button>
         </div>
         <div class="post-body"><textarea id="resMdTxt" readonly spellcheck="false" style="min-height:480px;"></textarea></div>
+      </div>
+
+      <!-- Teams Presentation Copy — Results (mdPost markdown → rich HTML via ClipboardItem) -->
+      <div class="post-panel" style="margin-top:18px;">
+        <div class="post-head">
+          <div class="post-title-wrap">
+            <div class="post-title teams">🖥 Teams Presentation Copy</div>
+            <div class="post-desc">Markdown → rendered HTML — links paste as clickable text in Teams</div>
+          </div>
+          <button class="btn-copy teams" id="copyRMT" onclick="copyMdAsTeams('resMdTeamsTxt',this)">📋 Copy for Teams</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--border);background:var(--sur2);">
+          <input type="text" id="resMdTeamsImgUrl" placeholder="Paste hosted image URL here…"
+                 style="flex:1;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'Inter',sans-serif;font-size:.88rem;padding:8px 12px;outline:none;transition:border-color .2s;"
+                 onfocus="this.style.borderColor='#2ecc71'" onblur="this.style.borderColor=''">
+          <button onclick="insertDmImage('resMdTeamsTxt','resMdTeamsImgUrl',this)"
+                  style="background:#0a3020;border:1px solid #2ecc71;border-radius:6px;color:#2ecc71;font-family:'Rajdhani',sans-serif;font-size:.9rem;font-weight:700;padding:8px 16px;cursor:pointer;white-space:nowrap;letter-spacing:1px;transition:background .15s;"
+                  onmouseover="this.style.background='#0f3f28'" onmouseout="this.style.background='#0a3020'">Insert Image</button>
+          <button onclick="openImgLibrary('resMdTeamsTxt','resMdTeamsImgUrl')"
+                  style="background:#0a3020;border:1px solid #2ecc71;border-radius:6px;color:#2ecc71;font-family:'Rajdhani',sans-serif;font-size:.9rem;font-weight:700;padding:8px 16px;cursor:pointer;white-space:nowrap;letter-spacing:1px;transition:background .15s;"
+                  onmouseover="this.style.background='#0f3f28'" onmouseout="this.style.background='#0a3020'">🖼 Browse</button>
+        </div>
+        <div class="post-body"><textarea id="resMdTeamsTxt" readonly spellcheck="false" style="min-height:480px;"></textarea></div>
       </div>
     </div>
 
@@ -1088,6 +1134,9 @@
       dmOriginals['annMdTxt'] = d.mdPost || '';
       document.getElementById('annMdTxt').value      = dmOriginals['annMdTxt'];
       document.getElementById('annMdImgUrl').value   = '';
+      dmOriginals['annMdTeamsTxt'] = d.mdPost || '';
+      document.getElementById('annMdTeamsTxt').value     = dmOriginals['annMdTeamsTxt'];
+      document.getElementById('annMdTeamsImgUrl').value  = '';
       document.getElementById('annSection').style.display = 'block';
       document.getElementById('resSection').style.display = 'none';
     }
@@ -1244,6 +1293,9 @@
       dmOriginals['resMdTxt'] = d.mdPost || '';
       document.getElementById('resMdTxt').value    = dmOriginals['resMdTxt'];
       document.getElementById('resMdImgUrl').value = '';
+      dmOriginals['resMdTeamsTxt'] = d.mdPost || '';
+      document.getElementById('resMdTeamsTxt').value     = dmOriginals['resMdTeamsTxt'];
+      document.getElementById('resMdTeamsImgUrl').value  = '';
       document.getElementById('resSection').style.display = 'block';
       document.getElementById('annSection').style.display = 'none';
     }
@@ -1384,6 +1436,89 @@
       try { document.execCommand('copy'); } catch (e) { ok = false; }
       document.removeEventListener('copy', onCopy);
       return ok;
+    }
+
+    // ── Teams Presentation Copy ────────────────────────────
+    // Converts the DM Markdown panel content (CommonMark) to HTML
+    // and copies via ClipboardItem so links paste as clickable text in Teams.
+
+    function copyMdAsTeams(txtId, btn) {
+      const text = document.getElementById(txtId).value;
+      if (!text) return;
+      const html = markdownToHtml(text);
+      const orig = btn.textContent;
+      const done = function(ok) {
+        btn.textContent = ok ? '✅ Copied!' : '❌ Failed';
+        btn.classList.add('done');
+        setTimeout(function() { btn.textContent = orig; btn.classList.remove('done'); }, 2200);
+      };
+      if (navigator.clipboard && typeof ClipboardItem !== 'undefined') {
+        navigator.clipboard.write([new ClipboardItem({
+          'text/html':  new Blob([html],  { type: 'text/html' }),
+          'text/plain': new Blob([text],  { type: 'text/plain' })
+        })]).then(function() { done(true); }).catch(function() {
+          if (copyRich(html, text)) { done(true); } else { fallback(text, done); }
+        });
+      } else if (copyRich(html, text)) {
+        done(true);
+      } else {
+        fallback(text, done);
+      }
+    }
+
+    // Handles inline Markdown: images, links, bold, italic.
+    // Tokens are extracted before HTML-escaping so URLs survive intact.
+    function renderInlineMd(text) {
+      text = String(text);
+      const tokens = [];
+      // Images first (must precede links or ![...](url) would match as link)
+      text = text.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, function(_, alt, url) {
+        tokens.push({ type: 'img', alt: alt, url: url });
+        return '\x00T' + (tokens.length - 1) + '\x00';
+      });
+      // Links
+      text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function(_, label, url) {
+        tokens.push({ type: 'link', label: label, url: url });
+        return '\x00T' + (tokens.length - 1) + '\x00';
+      });
+      // HTML-escape everything that isn't a token
+      text = esc(text);
+      // Restore tokens as HTML elements
+      text = text.replace(/\x00T(\d+)\x00/g, function(_, idx) {
+        const tk = tokens[+idx];
+        if (tk.type === 'img') {
+          return '<img src="' + tk.url.replace(/"/g, '&quot;') + '" alt="' + esc(tk.alt) + '" style="max-width:500px;height:auto;display:block;margin:6px 0;">';
+        }
+        return '<a href="' + tk.url.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '">' + esc(tk.label) + '</a>';
+      });
+      // **bold** — runs after token restore so **[link](url)** becomes <strong><a>…</a></strong>
+      text = text.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+      // *italic*
+      text = text.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+      return text;
+    }
+
+    // Converts CommonMark-style markdown (the mdPost format) to HTML for Teams paste.
+    function markdownToHtml(text) {
+      const lines  = String(text).split('\n');
+      const H_SIZE = { 1:'1.5em', 2:'1.3em', 3:'1.15em', 4:'1.05em', 5:'1em', 6:'.9em' };
+      const H_WT   = { 1:'700',   2:'700',   3:'700',    4:'700',    5:'600', 6:'600'  };
+      const out = [];
+      lines.forEach(function(line) {
+        if (!line.trim()) { out.push('<br>'); return; }
+        if (/^-{3,}\s*$/.test(line)) {
+          out.push('<hr style="border:none;border-top:1px solid #ccc;margin:8px 0;">');
+          return;
+        }
+        const hm = line.match(/^(#{1,6})\s+(.+)/);
+        if (hm) {
+          const lv = hm[1].length;
+          out.push('<p style="margin:6px 0;font-size:' + (H_SIZE[lv] || '1em') + ';font-weight:' + (H_WT[lv] || '700') + ';">' + renderInlineMd(hm[2]) + '</p>');
+          return;
+        }
+        out.push('<p style="margin:3px 0;">' + renderInlineMd(line) + '</p>');
+      });
+      return '<div style="font-family:Calibri,Arial,sans-serif;font-size:14px;line-height:1.5;">' + out.join('') + '</div>';
     }
   </script>
   <!-- html2canvas: renders DOM elements to canvas for clipboard copy -->
