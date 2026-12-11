@@ -887,14 +887,27 @@
       }).join('');
     }
 
+    // Each entry maps a txtId to all [txtId, inputId] pairs in the same section.
+    // Inserting or browsing an image in any panel syncs the URL to all three in that section.
+    const IMG_SYNC_GROUPS = {
+      annDmTxt:      [['annDmTxt','annImgUrl'],   ['annMdTxt','annMdImgUrl'],   ['annMdTeamsTxt','annMdTeamsImgUrl']],
+      annMdTxt:      [['annDmTxt','annImgUrl'],   ['annMdTxt','annMdImgUrl'],   ['annMdTeamsTxt','annMdTeamsImgUrl']],
+      annMdTeamsTxt: [['annDmTxt','annImgUrl'],   ['annMdTxt','annMdImgUrl'],   ['annMdTeamsTxt','annMdTeamsImgUrl']],
+      dmTxt:         [['dmTxt','resImgUrl'],       ['resMdTxt','resMdImgUrl'],   ['resMdTeamsTxt','resMdTeamsImgUrl']],
+      resMdTxt:      [['dmTxt','resImgUrl'],       ['resMdTxt','resMdImgUrl'],   ['resMdTeamsTxt','resMdTeamsImgUrl']],
+      resMdTeamsTxt: [['dmTxt','resImgUrl'],       ['resMdTxt','resMdImgUrl'],   ['resMdTeamsTxt','resMdTeamsImgUrl']]
+    };
+
     function selectLibImg(idx) {
       const img = imgLibImages[idx];
       if (!img) return;
-      const url     = img.download_url;
-      const txtId   = imgLibTarget.txtId;
-      const inputId = imgLibTarget.inputId;
-      if (inputId) document.getElementById(inputId).value = url;
-      if (txtId)   document.getElementById(txtId).value = (dmOriginals[txtId] || '').replace(/IMAGE_URL_HERE/g, url);
+      const url   = img.download_url;
+      const txtId = imgLibTarget.txtId;
+      const group = IMG_SYNC_GROUPS[txtId] || [[txtId, imgLibTarget.inputId]];
+      group.forEach(function(pair) {
+        document.getElementById(pair[1]).value = url;
+        document.getElementById(pair[0]).value = (dmOriginals[pair[0]] || '').replace(/IMAGE_URL_HERE/g, url);
+      });
       closeImgLib();
     }
 
@@ -1424,8 +1437,11 @@
     function insertDmImage(txtId, inputId, btn) {
       const url = document.getElementById(inputId).value.trim();
       if (!url) return;
-      // Always replace from the stored original so re-inserting a different URL works
-      document.getElementById(txtId).value = (dmOriginals[txtId] || '').replace(/IMAGE_URL_HERE/g, url);
+      const group = IMG_SYNC_GROUPS[txtId] || [[txtId, inputId]];
+      group.forEach(function(pair) {
+        document.getElementById(pair[1]).value = url;
+        document.getElementById(pair[0]).value = (dmOriginals[pair[0]] || '').replace(/IMAGE_URL_HERE/g, url);
+      });
       const orig = btn.textContent;
       btn.textContent = '✅ Inserted!';
       setTimeout(function() { btn.textContent = orig; }, 1800);
