@@ -683,7 +683,7 @@
           <div class="pres-app-sub" id="presAppSub"></div>
         </div>
         <div class="pres-champ">
-          <div class="pres-champ-eyebrow">♠ &nbsp; TOURNAMENT CHAMPION &nbsp; ♠</div>
+          <div class="pres-champ-eyebrow" id="presChampEyebrow">♠ &nbsp; TOURNAMENT CHAMPION &nbsp; ♠</div>
           <div class="pres-champ-name"  id="presChampName">—</div>
           <div class="pres-champ-prize" id="presChampPrize">—</div>
         </div>
@@ -1243,8 +1243,15 @@
         appEl.style.display = 'none';
       }
 
-      // Champion
-      if (d.winner) {
+      // Champion / Ticket Winners
+      if (d.isSatellite && d.ticketWinners && d.ticketWinners.length > 0) {
+        document.getElementById('presChampEyebrow').textContent = '🎟   TICKET WINNERS   🎟';
+        document.getElementById('presChampName').style.fontSize = 'clamp(1.4rem,4vw,2.4rem)';
+        document.getElementById('presChampName').textContent  = d.ticketWinners.map(w => w.username).join('  ·  ');
+        document.getElementById('presChampPrize').textContent = '🎟 ' + d.ticketLabel;
+      } else if (d.winner) {
+        document.getElementById('presChampEyebrow').textContent = '♠   TOURNAMENT CHAMPION   ♠';
+        document.getElementById('presChampName').style.fontSize = '';
         document.getElementById('presChampName').textContent  = '👑  ' + d.winner.username;
         document.getElementById('presChampPrize').textContent = '💰 Prize: ' + d.winner.prize;
       }
