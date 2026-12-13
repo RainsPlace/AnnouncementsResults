@@ -572,7 +572,10 @@
               <div class="post-title ann-forum">♥ Forum Announcement</div>
               <div class="post-desc">Paste into the Replay Poker forum editor</div>
             </div>
-            <button class="btn-copy ann-forum" id="copyAF" onclick="doCopy('annForum')">📋 Copy</button>
+            <div style="display:flex;gap:8px;">
+              <button class="btn-copy ann-forum" id="copyAF" onclick="doCopy('annForum')">📋 Copy</button>
+              <button class="btn-copy" style="color:var(--gold);border-color:var(--gold-dim);" onclick="toggleEdit('annForumTxt',this)">✏️ Edit</button>
+            </div>
           </div>
           <div class="post-body"><textarea id="annForumTxt" readonly spellcheck="false"></textarea></div>
         </div>
@@ -582,7 +585,10 @@
               <div class="post-title ann-teams">♦ Teams Announcement</div>
               <div class="post-desc">Paste into your MS Teams channel</div>
             </div>
-            <button class="btn-copy ann-teams" id="copyAT" onclick="doCopy('annTeams')">📋 Copy</button>
+            <div style="display:flex;gap:8px;">
+              <button class="btn-copy ann-teams" id="copyAT" onclick="doCopy('annTeams')">📋 Copy</button>
+              <button class="btn-copy" style="color:var(--gold);border-color:var(--gold-dim);" onclick="toggleEdit('annTeamsTxt',this)">✏️ Edit</button>
+            </div>
           </div>
           <div class="post-body"><textarea id="annTeamsTxt" readonly spellcheck="false"></textarea></div>
         </div>
@@ -598,6 +604,7 @@
           <div style="display:flex;gap:8px;">
             <button class="btn-copy dm" id="copyADM" onclick="doCopy('annDm')">📋 Copy</button>
             <button class="btn-copy dm" onclick="copyAsCustomMsg('annDmTxt',this)">📤 Copy for CM</button>
+            <button class="btn-copy" style="color:var(--gold);border-color:var(--gold-dim);" onclick="toggleEdit('annDmTxt',this)">✏️ Edit</button>
           </div>
         </div>
         <div style="display:flex;gap:8px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--border);background:var(--sur2);">
@@ -624,6 +631,7 @@
           <div style="display:flex;gap:8px;">
             <button class="btn-copy dm" id="copyAMD" onclick="doCopy('annMd')">📋 Copy</button>
             <button class="btn-copy dm" onclick="copyAsCustomMsg('annMdTxt',this)">📤 Copy for CM</button>
+            <button class="btn-copy" style="color:var(--gold);border-color:var(--gold-dim);" onclick="toggleEdit('annMdTxt',this)">✏️ Edit</button>
           </div>
         </div>
         <div style="display:flex;gap:8px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--border);background:var(--sur2);">
@@ -647,7 +655,10 @@
             <div class="post-title teams">🖥 Teams Presentation Copy</div>
             <div class="post-desc">Markdown → rendered HTML — links paste as clickable text in Teams</div>
           </div>
-          <button class="btn-copy teams" id="copyAMT" onclick="copyMdAsTeams('annMdTeamsTxt',this)">📋 Copy for Teams</button>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-copy teams" id="copyAMT" onclick="copyMdAsTeams('annMdTeamsTxt',this)">📋 Copy for Teams</button>
+            <button class="btn-copy" style="color:var(--gold);border-color:var(--gold-dim);" onclick="toggleEdit('annMdTeamsTxt',this)">✏️ Edit</button>
+          </div>
         </div>
         <div style="display:flex;gap:8px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--border);background:var(--sur2);">
           <input type="text" id="annMdTeamsImgUrl" placeholder="Paste hosted image URL here…"
@@ -709,7 +720,10 @@
               <div class="post-title forum">♥ Forum Report</div>
               <div class="post-desc">Paste directly into the Replay Poker forum</div>
             </div>
-            <button class="btn-copy forum" id="copyF" onclick="doCopy('forum')">📋 Copy</button>
+            <div style="display:flex;gap:8px;">
+              <button class="btn-copy forum" id="copyF" onclick="doCopy('forum')">📋 Copy</button>
+              <button class="btn-copy" style="color:var(--gold);border-color:var(--gold-dim);" onclick="toggleEdit('forumTxt',this)">✏️ Edit</button>
+            </div>
           </div>
           <div class="post-body"><textarea id="forumTxt" readonly spellcheck="false"></textarea></div>
         </div>
@@ -719,7 +733,10 @@
               <div class="post-title teams">♦ Teams Report</div>
               <div class="post-desc">Paste into your MS Teams channel</div>
             </div>
-            <button class="btn-copy teams" id="copyT" onclick="doCopy('teams')">📋 Copy</button>
+            <div style="display:flex;gap:8px;">
+              <button class="btn-copy teams" id="copyT" onclick="doCopy('teams')">📋 Copy</button>
+              <button class="btn-copy" style="color:var(--gold);border-color:var(--gold-dim);" onclick="toggleEdit('teamsTxt',this)">✏️ Edit</button>
+            </div>
           </div>
           <div class="post-body"><textarea id="teamsTxt" readonly spellcheck="false"></textarea></div>
         </div>
@@ -735,6 +752,7 @@
           <div style="display:flex;gap:8px;">
             <button class="btn-copy dm" id="copyDM" onclick="doCopy('dm')">📋 Copy</button>
             <button class="btn-copy dm" onclick="copyAsCustomMsg('dmTxt',this)">📤 Copy for CM</button>
+            <button class="btn-copy" style="color:var(--gold);border-color:var(--gold-dim);" onclick="toggleEdit('dmTxt',this)">✏️ Edit</button>
           </div>
         </div>
         <div style="display:flex;gap:8px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--border);background:var(--sur2);">
@@ -761,6 +779,7 @@
           <div style="display:flex;gap:8px;">
             <button class="btn-copy dm" id="copyRMD" onclick="doCopy('md')">📋 Copy</button>
             <button class="btn-copy dm" onclick="copyAsCustomMsg('resMdTxt',this)">📤 Copy for CM</button>
+            <button class="btn-copy" style="color:var(--gold);border-color:var(--gold-dim);" onclick="toggleEdit('resMdTxt',this)">✏️ Edit</button>
           </div>
         </div>
         <div style="display:flex;gap:8px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--border);background:var(--sur2);">
@@ -784,7 +803,10 @@
             <div class="post-title teams">🖥 Teams Presentation Copy</div>
             <div class="post-desc">Markdown → rendered HTML — links paste as clickable text in Teams</div>
           </div>
-          <button class="btn-copy teams" id="copyRMT" onclick="copyMdAsTeams('resMdTeamsTxt',this)">📋 Copy for Teams</button>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-copy teams" id="copyRMT" onclick="copyMdAsTeams('resMdTeamsTxt',this)">📋 Copy for Teams</button>
+            <button class="btn-copy" style="color:var(--gold);border-color:var(--gold-dim);" onclick="toggleEdit('resMdTeamsTxt',this)">✏️ Edit</button>
+          </div>
         </div>
         <div style="display:flex;gap:8px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--border);background:var(--sur2);">
           <input type="text" id="resMdTeamsImgUrl" placeholder="Paste hosted image URL here…"
@@ -1522,6 +1544,20 @@
     }
 
     // Converts CommonMark-style markdown (the mdPost format) to HTML for Teams paste.
+    function toggleEdit(taId, btn) {
+      const ta = document.getElementById(taId);
+      if (ta.readOnly) {
+        ta.readOnly = false;
+        ta.style.borderLeft = '2px solid var(--gold)';
+        btn.textContent = '🔒 Lock';
+        ta.focus();
+      } else {
+        ta.readOnly = true;
+        ta.style.borderLeft = '';
+        btn.textContent = '✏️ Edit';
+      }
+    }
+
     function markdownToHtml(text) {
       const lines  = String(text).split('\n');
       const H_SIZE = { 1:'1.5em', 2:'1.3em', 3:'1.15em', 4:'1.05em', 5:'1em', 6:'.9em' };
